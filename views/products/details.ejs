@@ -1,0 +1,7 @@
+<%- include('../partials/header') %>
+<h1><%= p.name %></h1>
+<p><strong>Address:</strong> <%= p.address %></p>
+<p><strong>Phone:</strong> <%= p.phone %></p>
+<p><strong>Supplier:</strong> <%= p.supplier ? p.supplier.name : '' %></p>
+<a class="btn" href="/products">Back</a>
+<%- include('../partials/footer') %>

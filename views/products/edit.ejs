@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+<h1>Edit Product</h1>
+<% if (errors.length) { %>
+  <div class="alert">
+    <% errors.forEach(e => { %><div><%= e.msg %></div><% }) %>
+  </div>
+<% } %>
+<form action="/products/<%= data._id %>?_method=PUT" method="POST" class="form">
+  <label>Name<input type="text" name="name" value="<%= data.name %>"></label>
+  <label>Address<input type="text" name="address" value="<%= data.address %>"></label>
+  <label>Phone<input type="text" name="phone" value="<%= data.phone %>"></label>
+  <label>Supplier
+    <select name="supplier">
+      <% suppliers.forEach(s => { %>
+        <option value="<%= s._id %>" <%= (String(data.supplier) == String(s._id)) ? 'selected' : '' %>><%= s.name %></option>
+      <% }) %>
+    </select>
+  </label>
+  <button class="btn">Update</button>
+  <a class="btn ghost" href="/products">Cancel</a>
+</form>
+<%- include('../partials/footer') %>

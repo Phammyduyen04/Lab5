@@ -1,0 +1,27 @@
+<%- include('../partials/header') %>
+<% if (message) { %>
+  <script>alert("<%= message %>")</script>
+<% } %>
+<div class="topbar">
+  <h1>Suppliers</h1>
+  <a href="/suppliers/new" class="btn">+ New Supplier</a>
+</div>
+<table class="table">
+  <thead><tr><th>Name</th><th>Address</th><th>Phone</th><th>Actions</th></tr></thead>
+  <tbody>
+    <% suppliers.forEach(s => { %>
+      <tr>
+        <td><a href="/suppliers/<%= s._id %>"><%= s.name %></a></td>
+        <td><%= s.address %></td>
+        <td><%= s.phone %></td>
+        <td class="actions">
+          <a class="btn" href="/suppliers/<%= s._id %>/edit">Edit</a>
+          <form action="/suppliers/<%= s._id %>?_method=DELETE" method="POST" style="display:inline">
+            <button class="btn danger" onclick="return confirm('Delete this supplier?')">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+<%- include('../partials/footer') %>

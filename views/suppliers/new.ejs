@@ -1,0 +1,15 @@
+<%- include('../partials/header') %>
+<h1>New Supplier</h1>
+<% if (errors.length) { %>
+  <div class="alert">
+    <% errors.forEach(e => { %><div><%= e.msg %></div><% }) %>
+  </div>
+<% } %>
+<form action="/suppliers" method="POST" class="form">
+  <label>Name<input type="text" name="name" value="<%= data.name || '' %>"></label>
+  <label>Address<input type="text" name="address" value="<%= data.address || '' %>"></label>
+  <label>Phone<input type="text" name="phone" value="<%= data.phone || '' %>"></label>
+  <button class="btn">Create</button>
+  <a class="btn ghost" href="/suppliers">Cancel</a>
+</form>
+<%- include('../partials/footer') %>
